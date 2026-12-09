@@ -34,20 +34,20 @@ passwords cannot be read** (you could still issue new ones).
 4. Wait for the deploy to finish. Render gives you an address like
    `https://immaculate-school-portal.onrender.com`. Visiting `/api/health` should show `{"ok":true}`.
 
-## 4. Create the administrator account (once, from your computer)
+## 4. Create the administrator account (once)
 
-The free Render plan has no command line, so create the first admin from your own computer, pointing at
-the same Atlas database:
+**Without a computer (works on a phone):** in Render open the service > **Environment** and add three settings:
+`ADMIN_NAME` (your name), `ADMIN_EMAIL` (your email) and `ADMIN_PASSWORD` (a long password you invent, at least
+12 characters). Save; Render redeploys. When the server starts and finds no administrator it creates one with
+that password. Sign in with your email and that password, choose a new password when asked, then **delete
+`ADMIN_PASSWORD`** from the Environment page.
 
-```bash
-cd server
-npm install
-cp .env.example .env     # set MONGODB_URI (same as Render), SESSION_SECRET and CREDENTIAL_KEY (same as Render)
-npm run create-admin -- --name "Your Name" --email you@example.com
-```
+**With a computer:** point the project at the same Atlas database and run
+`cd server && npm install && cp .env.example .env` (fill in `MONGODB_URI`, `SESSION_SECRET`, `CREDENTIAL_KEY`
+the same as on Render) then `npm run create-admin -- --name "Your Name" --email you@example.com`. It prints a
+temporary password once.
 
-It prints a temporary password **once**. Open your Render address, sign in, and choose your own long
-password. Then open **Pupil records**, add the classes and the 20 pupils.
+Then open **Pupil records**, add the classes and the 20 pupils.
 
 ## 5. Your own domain (optional)
 
