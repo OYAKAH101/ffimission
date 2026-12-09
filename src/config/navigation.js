@@ -43,6 +43,13 @@ export const NAVIGATION = {
       description: 'Staff accounts, roles and class assignments.',
     },
     {
+      to: '/admin/parents',
+      label: 'Parents',
+      icon: Users,
+      ready: true,
+      description: 'Parent accounts and which children each parent can see.',
+    },
+    {
       to: '/admin/fees',
       label: 'Fees',
       icon: Wallet,

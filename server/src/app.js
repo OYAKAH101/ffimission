@@ -18,6 +18,7 @@ import announcementRoutes from './routes/announcements.js';
 import adminAnnouncementRoutes from './routes/adminAnnouncements.js';
 import adminStaffRoutes from './routes/adminStaff.js';
 import adminFeeRoutes from './routes/adminFees.js';
+import adminParentRoutes from './routes/adminParents.js';
 import termRoutes from './routes/term.js';
 import recordRoutes from './routes/records.js';
 
@@ -78,6 +79,7 @@ export function createApp() {
   api.use('/admin', adminAnnouncementRoutes);
   api.use('/admin', adminStaffRoutes);
   api.use('/admin', adminFeeRoutes);
+  api.use('/admin', adminParentRoutes);
   api.use('/records', recordRoutes);
   api.use('/teacher', teacherRoutes);
   api.use('/announcements', announcementRoutes);

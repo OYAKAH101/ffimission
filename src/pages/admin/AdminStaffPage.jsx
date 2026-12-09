@@ -12,7 +12,7 @@ const STATE = {
   locked: { tone: 'danger', label: 'Locked' },
   inactive: { tone: 'neutral', label: 'Deactivated' },
 };
-const ROLE_LABEL = { teacher: 'Teacher', admin: 'Administrator' };
+const ROLE_LABEL = { teacher: 'Teacher', admin: 'Administrator', parent: 'Parent' };
 
 // ============================================================================
 // Administrator: create teacher (and administrator) accounts, give each a temporary
@@ -87,7 +87,7 @@ function AddStaffForm({ onAdded }) {
   );
 }
 
-function IssuedCard({ credentials, onClear }) {
+export function IssuedCard({ credentials, onClear }) {
   const [note, setNote] = useState('');
   const copy = async () => {
     try {

@@ -82,6 +82,13 @@ export const getAssignments = () => get('/admin/assignments'); // { teachers, cl
 export const saveAssignments = (classId, classTeacherId, subjectTeachers) =>
   apiRequest(`/admin/classes/${encodeURIComponent(classId)}/teachers`, { method: 'PUT', body: { classTeacherId, subjectTeachers } });
 
+// ---- administrator: parent accounts
+export const getParents = async () => (await get('/admin/parents')).parents;
+export const createParent = (name, email, pupilIds) => apiRequest('/admin/parents', { method: 'POST', body: { name, email, pupilIds } });
+export const setParentChildren = (id, pupilIds) => apiRequest(`/admin/parents/${encodeURIComponent(id)}/children`, { method: 'PUT', body: { pupilIds } });
+export const resetParentPassword = async (id) => (await apiRequest(`/admin/parents/${encodeURIComponent(id)}/reset-password`, { method: 'POST' })).credentials;
+export const setParentActive = (id, active) => apiRequest(`/admin/parents/${encodeURIComponent(id)}`, { method: 'PATCH', body: { active } });
+
 // ---- administrator: school fees and payments
 export const getFeeSheet = (classId) => get(`/admin/fees?classId=${encodeURIComponent(classId)}`);
 export const addFeeItem = (classId, label, amount) => apiRequest('/admin/fees/items', { method: 'POST', body: { classId, label, amount } });
