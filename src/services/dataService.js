@@ -89,6 +89,13 @@ export const setParentChildren = (id, pupilIds) => apiRequest(`/admin/parents/${
 export const resetParentPassword = async (id) => (await apiRequest(`/admin/parents/${encodeURIComponent(id)}/reset-password`, { method: 'POST' })).credentials;
 export const setParentActive = (id, active) => apiRequest(`/admin/parents/${encodeURIComponent(id)}`, { method: 'PATCH', body: { active } });
 
+// ---- administrator: classes and end-of-session promotion
+export const getClassOverview = async () => (await get('/admin/classes/overview')).classes;
+export const renameClass = (id, name) => apiRequest(`/admin/classes/${encodeURIComponent(id)}`, { method: 'PATCH', body: { name } });
+export const removeClassSubject = (id, subject) => apiRequest(`/admin/classes/${encodeURIComponent(id)}/subjects`, { method: 'DELETE', body: { subject } });
+export const previewPromotion = (stayPupilIds) => apiRequest('/admin/promotion/preview', { method: 'POST', body: { stayPupilIds } });
+export const runPromotion = (stayPupilIds) => apiRequest('/admin/promotion', { method: 'POST', body: { stayPupilIds, confirm: true } });
+
 // ---- administrator: school fees and payments
 export const getFeeSheet = (classId) => get(`/admin/fees?classId=${encodeURIComponent(classId)}`);
 export const addFeeItem = (classId, label, amount) => apiRequest('/admin/fees/items', { method: 'POST', body: { classId, label, amount } });

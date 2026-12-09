@@ -11,6 +11,7 @@ import ComingSoonPage from './pages/ComingSoonPage';
 import AdminPupilsPage from './pages/admin/AdminPupilsPage';
 import AdminNoticesPage from './pages/admin/AdminNoticesPage';
 import AdminStaffPage from './pages/admin/AdminStaffPage';
+import AdminClassesPage from './pages/admin/AdminClassesPage';
 import AdminParentsPage from './pages/admin/AdminParentsPage';
 import AdminFeesPage from './pages/admin/AdminFeesPage';
 import ResultsEntryPage from './pages/records/ResultsEntryPage';
@@ -26,6 +27,7 @@ const DASHBOARDS = [
     { path: 'pupils', element: <AdminPupilsPage /> },
     { path: 'announcements', element: <AdminNoticesPage /> },
     { path: 'staff', element: <AdminStaffPage /> },
+    { path: 'classes', element: <AdminClassesPage /> },
     { path: 'parents', element: <AdminParentsPage /> },
     { path: 'fees', element: <AdminFeesPage /> },
     { path: 'results', element: <ResultsEntryPage isAdmin /> },

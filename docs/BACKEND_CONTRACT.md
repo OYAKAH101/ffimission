@@ -26,6 +26,7 @@ Non-GET requests need the `X-CSRF-Token` header (fetch one from `GET /auth/csrf`
 | `GET/PUT /records/attendance` | admin, class teacher | read or save the register for a class and date |
 | `POST /records/notices` | admin, teacher | notice to one class you may work on |
 | `GET/POST /admin/staff`, `PATCH /admin/staff/:id`, `POST /admin/staff/:id/reset-password` | admin | list, create (password returned once), deactivate, reset staff accounts |
+| `GET /admin/classes/overview`, `PATCH /admin/classes/:id`, `DELETE /admin/classes/:id/subjects`, `POST /admin/promotion/preview`, `POST /admin/promotion` | admin | class overview, rename, remove subject, end-of-session promotion (last class graduates; logins switched off) |
 | `GET/POST /admin/parents`, `PUT /admin/parents/:id/children`, `PATCH /admin/parents/:id`, `POST /admin/parents/:id/reset-password` | admin | create parent accounts (password returned once), link/unlink children, deactivate, reset |
 | `GET /admin/assignments`, `PUT /admin/classes/:id/teachers` | admin | classes with teachers; set class teacher and subject teachers |
 | `GET /admin/fees?classId=`, `POST/DELETE /admin/fees/items` | admin | class fee schedule and per-pupil balances for the current term |

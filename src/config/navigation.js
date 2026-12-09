@@ -33,7 +33,8 @@ export const NAVIGATION = {
       to: '/admin/classes',
       label: 'Classes',
       icon: School,
-      description: 'Create classes, assign class teachers and manage class lists.',
+      ready: true,
+      description: 'Class lists, teachers and subjects, renaming, and end-of-session promotion.',
     },
     {
       to: '/admin/staff',
