@@ -15,6 +15,7 @@ import MyClassesPage from './pages/records/MyClassesPage';
 import HomeworkPage from './pages/records/HomeworkPage';
 import ResultScansPage from './pages/records/ResultScansPage';
 import AdminReceiptsPage from './pages/admin/AdminReceiptsPage';
+import PupilSectionPage from './pages/PupilSectionPage';
 import AdminClassesPage from './pages/admin/AdminClassesPage';
 import AdminParentsPage from './pages/admin/AdminParentsPage';
 import AdminFeesPage from './pages/admin/AdminFeesPage';
@@ -48,8 +49,19 @@ const DASHBOARDS = [
     { path: 'attendance', element: <AttendancePage /> },
     { path: 'announcements', element: <ClassNoticesPage /> },
   ] },
-  { role: ROLES.PARENT, path: '/parent', element: <ParentDashboard /> },
-  { role: ROLES.STUDENT, path: '/student', element: <StudentDashboard /> },
+  { role: ROLES.PARENT, path: '/parent', element: <ParentDashboard />, extra: [
+    { path: 'results', element: <PupilSectionPage section="results" role="parent" /> },
+    { path: 'attendance', element: <PupilSectionPage section="attendance" role="parent" /> },
+    { path: 'fees', element: <PupilSectionPage section="fees" role="parent" /> },
+    { path: 'homework', element: <PupilSectionPage section="homework" role="parent" /> },
+    { path: 'timetable', element: <PupilSectionPage section="timetable" role="parent" /> },
+  ] },
+  { role: ROLES.STUDENT, path: '/student', element: <StudentDashboard />, extra: [
+    { path: 'results', element: <PupilSectionPage section="results" role="student" /> },
+    { path: 'attendance', element: <PupilSectionPage section="attendance" role="student" /> },
+    { path: 'homework', element: <PupilSectionPage section="homework" role="student" /> },
+    { path: 'timetable', element: <PupilSectionPage section="timetable" role="student" /> },
+  ] },
 ];
 
 export default function App() {
