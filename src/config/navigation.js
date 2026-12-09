@@ -51,6 +51,13 @@ export const NAVIGATION = {
       description: 'Parent accounts and which children each parent can see.',
     },
     {
+      to: '/admin/homework',
+      label: 'Homework',
+      icon: NotebookPen,
+      ready: true,
+      description: 'Set homework for any class.',
+    },
+    {
       to: '/admin/fees',
       label: 'Fees',
       icon: Wallet,
@@ -106,7 +113,8 @@ export const NAVIGATION = {
       to: '/teacher/homework',
       label: 'Homework',
       icon: NotebookPen,
-      description: 'Set homework, attach instructions and track submissions.',
+      ready: true,
+      description: 'Set homework for your class. Pupils and parents see it.',
     },
     {
       to: '/teacher/announcements',

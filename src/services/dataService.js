@@ -59,6 +59,9 @@ export const deleteAnnouncement = (id) => apiRequest(`/admin/announcements/${enc
 // ---- administrators and teachers: enter results, take the register, notices to a class
 export const getRecordClasses = () => get('/records/classes'); // { term, classes: [{ id, name, subjects, canRegister, canManage }] }
 export const getMyClasses = () => get('/records/my-classes'); // { term, classes: [{ id, name, subjects, isClassTeacher, pupils: [...] }] }
+export const getHomework = (classId) => get(`/records/classes/${encodeURIComponent(classId)}/homework`); // { subjects, homework }
+export const addHomework = (classId, body) => apiRequest(`/records/classes/${encodeURIComponent(classId)}/homework`, { method: 'POST', body });
+export const deleteHomework = (classId, id) => apiRequest(`/records/classes/${encodeURIComponent(classId)}/homework/${encodeURIComponent(id)}`, { method: 'DELETE' });
 export const setCurrentTerm = (session, term) => apiRequest('/records/term', { method: 'PUT', body: { session, term } });
 export const addClassSubjects = async (classId, body) =>
   (await apiRequest(`/records/classes/${encodeURIComponent(classId)}/subjects`, { method: 'POST', body })).subjects;

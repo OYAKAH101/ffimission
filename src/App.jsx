@@ -12,6 +12,7 @@ import AdminPupilsPage from './pages/admin/AdminPupilsPage';
 import AdminNoticesPage from './pages/admin/AdminNoticesPage';
 import AdminStaffPage from './pages/admin/AdminStaffPage';
 import MyClassesPage from './pages/records/MyClassesPage';
+import HomeworkPage from './pages/records/HomeworkPage';
 import AdminClassesPage from './pages/admin/AdminClassesPage';
 import AdminParentsPage from './pages/admin/AdminParentsPage';
 import AdminFeesPage from './pages/admin/AdminFeesPage';
@@ -30,12 +31,14 @@ const DASHBOARDS = [
     { path: 'staff', element: <AdminStaffPage /> },
     { path: 'classes', element: <AdminClassesPage /> },
     { path: 'parents', element: <AdminParentsPage /> },
+    { path: 'homework', element: <HomeworkPage /> },
     { path: 'fees', element: <AdminFeesPage /> },
     { path: 'results', element: <ResultsEntryPage isAdmin /> },
     { path: 'attendance', element: <AttendancePage /> },
   ] },
   { role: ROLES.TEACHER, path: '/teacher', element: <TeacherDashboard />, extra: [
     { path: 'classes', element: <MyClassesPage /> },
+    { path: 'homework', element: <HomeworkPage /> },
     { path: 'results', element: <ResultsEntryPage /> },
     { path: 'attendance', element: <AttendancePage /> },
     { path: 'announcements', element: <ClassNoticesPage /> },

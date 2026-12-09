@@ -1,12 +1,13 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { Announcement, Attendance, Pupil, Result, SchoolClass, Term } from '../models/index.js';
+import { Announcement, Attendance, Homework, Pupil, Result, SchoolClass, Term } from '../models/index.js';
 import { asyncHandler, parseId, requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { ROLES } from '../lib/constants.js';
 import { currentTerm, pupilName } from '../lib/pupilOverview.js';
-import { parseDay, schoolToday } from '../lib/dates.js';
+import { addDays, parseDay, schoolToday } from '../lib/dates.js';
 import { parseRegister, parseScoreRows, parseTerm, subjectListSchemaError, usualSubjectsFor } from '../lib/recordInput.js';
 import { audit } from '../lib/audit.js';
+import { parseHomework } from '../lib/homeworkInput.js';
 
 // Where administrators and teachers enter what pupils then see on their own pages:
 // scores, the daily register, subjects, the current term, and notices to a class.
@@ -108,6 +109,54 @@ router.get(
     }
     noStore(res);
     res.json({ term: term ? { session: term.session, term: term.term } : null, classes: out });
+  }),
+);
+
+// ------------------------------------------------------------------ homework
+
+router.get(
+  '/classes/:id/homework',
+  asyncHandler(async (req, res) => {
+    const { cls, permission } = await loadClass(req, res, req.params.id);
+    if (!cls) return;
+    const rows = await Homework.find({ classId: cls._id, due: { $gte: addDays(schoolToday(), -14) } }).sort({ due: 1 }).limit(60).lean();
+    noStore(res);
+    res.json({
+      subjects: permission.subjects,
+      homework: rows.map((h) => ({
+        id: String(h._id),
+        subject: h.subject,
+        title: h.title,
+        due: h.due,
+        mine: sameId(h.createdBy, req.user._id) || permission.canManage,
+      })),
+    });
+  }),
+);
+
+router.post(
+  '/classes/:id/homework',
+  asyncHandler(async (req, res) => {
+    const { cls, permission } = await loadClass(req, res, req.params.id);
+    if (!cls) return;
+    const parsed = parseHomework(req.body, permission.canManage && !permission.subjects.length ? null : permission.subjects);
+    if (parsed.error) return res.status(400).json({ message: parsed.error });
+    await Homework.create({ classId: cls._id, subject: parsed.subject, title: parsed.title, due: parsed.due, createdBy: req.user._id });
+    await audit({ action: 'homework_set', actorId: req.user._id, message: `Homework set for ${cls.name}: ${parsed.subject}.`, ip: req.ip });
+    res.status(201).json({ ok: true });
+  }),
+);
+
+router.delete(
+  '/classes/:id/homework/:homeworkId',
+  asyncHandler(async (req, res) => {
+    const { cls, permission } = await loadClass(req, res, req.params.id);
+    if (!cls) return;
+    const hid = parseId(req.params.homeworkId);
+    const hw = hid && (await Homework.findOne({ _id: hid, classId: cls._id }));
+    if (!hw || !(permission.canManage || sameId(hw.createdBy, req.user._id))) return res.status(404).json({ message: 'Homework not found.' });
+    await hw.deleteOne();
+    res.status(204).end();
   }),
 );
 
