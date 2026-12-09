@@ -1,4 +1,4 @@
-import { ClipboardCheck, GraduationCap, Megaphone, School, UserCog, UserPlus, Users, Wallet } from 'lucide-react';
+import { ClipboardCheck, FileText, Receipt, GraduationCap, Megaphone, School, UserCog, UserPlus, Users, Wallet } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import PageHeader from '../../components/dashboard/PageHeader';
 import DataState from '../../components/dashboard/DataState';
@@ -19,6 +19,8 @@ const ACTIONS = [
   { to: '/admin/parents', label: 'Add parents', icon: Users, ready: true, description: 'Create parent logins and link their children.' },
   { to: '/admin/announcements', label: 'Post a notice', icon: Megaphone, ready: true, description: 'Write an announcement for everyone, a class or one pupil.' },
   { to: '/admin/fees', label: 'Fees and receipts', icon: Wallet, ready: true, description: 'Set fees, record payments and print receipts.' },
+  { to: '/admin/receipts', label: 'Payment receipts', icon: Receipt, ready: true, description: 'Confirm receipts that parents have sent.' },
+  { to: '/admin/scans', label: 'Upload results', icon: FileText, ready: true, description: 'Attach a scanned result sheet to a pupil.' },
   { to: '/admin/results', label: 'Enter results', icon: GraduationCap, ready: true, description: 'Type in term scores for any class.' },
   { to: '/admin/attendance', label: 'Take attendance', icon: ClipboardCheck, ready: true, description: 'Mark the daily register for any class.' },
   { to: '/admin/classes', label: 'Classes', icon: School, ready: true, description: 'Class lists, subjects and end-of-session promotion.' },

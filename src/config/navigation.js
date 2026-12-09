@@ -58,6 +58,20 @@ export const NAVIGATION = {
       description: 'Set homework for any class.',
     },
     {
+      to: '/admin/receipts',
+      label: 'Receipts',
+      icon: Wallet,
+      ready: true,
+      description: 'Payment receipts sent by parents, to confirm or reject.',
+    },
+    {
+      to: '/admin/scans',
+      label: 'Upload results',
+      icon: FileText,
+      ready: true,
+      description: 'Attach a scanned result sheet to a pupil.',
+    },
+    {
       to: '/admin/fees',
       label: 'Fees',
       icon: Wallet,
@@ -108,6 +122,13 @@ export const NAVIGATION = {
       icon: GraduationCap,
       ready: true,
       description: 'Enter continuous assessment and exam scores for your subjects.',
+    },
+    {
+      to: '/teacher/scans',
+      label: 'Upload results',
+      icon: FileText,
+      ready: true,
+      description: 'Attach a scanned result sheet to a pupil.',
     },
     {
       to: '/teacher/homework',

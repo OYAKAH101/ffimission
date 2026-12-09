@@ -13,6 +13,8 @@ import AdminNoticesPage from './pages/admin/AdminNoticesPage';
 import AdminStaffPage from './pages/admin/AdminStaffPage';
 import MyClassesPage from './pages/records/MyClassesPage';
 import HomeworkPage from './pages/records/HomeworkPage';
+import ResultScansPage from './pages/records/ResultScansPage';
+import AdminReceiptsPage from './pages/admin/AdminReceiptsPage';
 import AdminClassesPage from './pages/admin/AdminClassesPage';
 import AdminParentsPage from './pages/admin/AdminParentsPage';
 import AdminFeesPage from './pages/admin/AdminFeesPage';
@@ -31,6 +33,8 @@ const DASHBOARDS = [
     { path: 'staff', element: <AdminStaffPage /> },
     { path: 'classes', element: <AdminClassesPage /> },
     { path: 'parents', element: <AdminParentsPage /> },
+    { path: 'scans', element: <ResultScansPage /> },
+    { path: 'receipts', element: <AdminReceiptsPage /> },
     { path: 'homework', element: <HomeworkPage /> },
     { path: 'fees', element: <AdminFeesPage /> },
     { path: 'results', element: <ResultsEntryPage isAdmin /> },
@@ -38,6 +42,7 @@ const DASHBOARDS = [
   ] },
   { role: ROLES.TEACHER, path: '/teacher', element: <TeacherDashboard />, extra: [
     { path: 'classes', element: <MyClassesPage /> },
+    { path: 'scans', element: <ResultScansPage /> },
     { path: 'homework', element: <HomeworkPage /> },
     { path: 'results', element: <ResultsEntryPage /> },
     { path: 'attendance', element: <AttendancePage /> },

@@ -153,6 +153,38 @@ const paymentSchema = new Schema(
   { timestamps: true },
 );
 
+// A scanned or photographed result sheet attached to one pupil for one term. The file itself is
+// stored here, in the database, and only sent after a permission check.
+const resultScanSchema = new Schema(
+  {
+    pupilId: { type: ObjectId, ref: 'Pupil', required: true, index: true },
+    session: { type: String, required: true },
+    term: { type: String, required: true },
+    title: { type: String, required: true, trim: true, maxlength: 80 },
+    contentType: { type: String, required: true },
+    data: { type: Buffer, required: true, select: false },
+    uploadedBy: { type: ObjectId, ref: 'User' },
+  },
+  { timestamps: true },
+);
+
+// A payment receipt a parent sends to the office. Once the office confirms it, a Payment is created.
+const receiptSchema = new Schema(
+  {
+    pupilId: { type: ObjectId, ref: 'Pupil', required: true, index: true },
+    parentId: { type: ObjectId, ref: 'User', required: true, index: true },
+    amount: { type: Number, required: true, min: 1 },
+    paidAt: { type: Date, required: true },
+    reference: { type: String, trim: true, maxlength: 80 },
+    status: { type: String, enum: ['pending', 'confirmed', 'rejected'], default: 'pending', index: true },
+    note: { type: String, trim: true, maxlength: 300 }, // the office's reason when rejected
+    paymentId: { type: ObjectId, ref: 'Payment' },
+    contentType: { type: String, required: true },
+    data: { type: Buffer, required: true, select: false },
+  },
+  { timestamps: true },
+);
+
 // ------------------------------------------------------------- everyday school
 
 const homeworkSchema = new Schema(
@@ -219,6 +251,8 @@ export const Result = model('Result', resultSchema);
 export const Attendance = model('Attendance', attendanceSchema);
 export const FeeItem = model('FeeItem', feeItemSchema);
 export const Payment = model('Payment', paymentSchema);
+export const ResultScan = model('ResultScan', resultScanSchema);
+export const PaymentReceipt = model('PaymentReceipt', receiptSchema);
 export const Homework = model('Homework', homeworkSchema);
 export const TimetableEntry = model('TimetableEntry', timetableSchema);
 export const Announcement = model('Announcement', announcementSchema);

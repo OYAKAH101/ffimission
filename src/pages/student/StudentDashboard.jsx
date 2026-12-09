@@ -4,6 +4,9 @@ import PageHeader from '../../components/dashboard/PageHeader';
 import DataState from '../../components/dashboard/DataState';
 import PupilProfileCard from '../../components/dashboard/PupilProfileCard';
 import ResultsCard from '../../components/dashboard/ResultsCard';
+import ResultSheets from '../../components/dashboard/ResultSheets';
+import { Card, CardBody, CardHeader } from '../../components/ui';
+import { FileText } from 'lucide-react';
 import AttendanceCard from '../../components/dashboard/AttendanceCard';
 import HomeworkCard from '../../components/dashboard/HomeworkCard';
 import TimetableCard from '../../components/dashboard/TimetableCard';
@@ -54,7 +57,13 @@ function MyRecord({ pupilId }) {
             <PupilProfileCard pupil={pupil} stats={stats} />
 
             <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-3">
-              <ResultsCard pupil={pupil} className="xl:col-span-2" />
+              <div className="min-w-0 space-y-6 xl:col-span-2">
+                <ResultsCard pupil={pupil} />
+                <Card aria-labelledby="sheets-title">
+                  <CardHeader id="sheets-title" icon={FileText} title="Result sheets" description="Scanned sheets uploaded by your teachers." />
+                  <CardBody><ResultSheets pupilId={pupilId} /></CardBody>
+                </Card>
+              </div>
               <div className="min-w-0 space-y-6">
                 <AttendanceCard attendance={pupil.attendance} />
                 <HomeworkCard items={pupil.homework} />

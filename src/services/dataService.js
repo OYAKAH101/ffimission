@@ -100,6 +100,23 @@ export const removeClassSubject = (id, subject) => apiRequest(`/admin/classes/${
 export const previewPromotion = (stayPupilIds) => apiRequest('/admin/promotion/preview', { method: 'POST', body: { stayPupilIds } });
 export const runPromotion = (stayPupilIds) => apiRequest('/admin/promotion', { method: 'POST', body: { stayPupilIds, confirm: true } });
 
+// ---- result sheets (scans or photos) attached to a pupil
+export const findPupilsForScan = async (q) => (await get(`/scans/find-pupil?q=${encodeURIComponent(q)}`)).pupils;
+export const uploadScan = async (pupilId, title, file) =>
+  (await apiRequest(`/scans?pupilId=${encodeURIComponent(pupilId)}&title=${encodeURIComponent(title)}`, { method: 'POST', file })).scan;
+export const getPupilScans = async (pupilId) => (await get(`/pupils/${encodeURIComponent(pupilId)}/scans`)).scans.map((s) => ({ ...s, uploadedAt: new Date(s.uploadedAt) }));
+export const deleteScan = (id) => apiRequest(`/scans/${encodeURIComponent(id)}`, { method: 'DELETE' });
+export const scanFileUrl = (id) => `${API_BASE_URL}/scans/${encodeURIComponent(id)}/file`;
+
+// ---- payment receipts sent by parents, confirmed by the office
+export const sendReceipt = async (pupilId, { amount, paidAt, reference }, file) =>
+  (await apiRequest(`/receipts?pupilId=${encodeURIComponent(pupilId)}&amount=${encodeURIComponent(amount)}&paidAt=${encodeURIComponent(paidAt)}&reference=${encodeURIComponent(reference ?? '')}`, { method: 'POST', file })).receipt;
+export const getMyReceipts = async (pupilId) => (await get(`/receipts/mine?pupilId=${encodeURIComponent(pupilId)}`)).receipts.map((r) => ({ ...r, sentAt: new Date(r.sentAt), paidAt: new Date(r.paidAt) }));
+export const getAdminReceipts = async (status) => (await get(`/admin/receipts?status=${encodeURIComponent(status)}`)).receipts.map((r) => ({ ...r, sentAt: new Date(r.sentAt), paidAt: new Date(r.paidAt) }));
+export const confirmReceipt = (id) => apiRequest(`/admin/receipts/${encodeURIComponent(id)}/confirm`, { method: 'POST' });
+export const rejectReceipt = (id, note) => apiRequest(`/admin/receipts/${encodeURIComponent(id)}/reject`, { method: 'POST', body: { note } });
+export const receiptFileUrl = (id) => `${API_BASE_URL}/receipts/${encodeURIComponent(id)}/file`;
+
 // ---- administrator: school fees and payments
 export const getFeeSheet = (classId) => get(`/admin/fees?classId=${encodeURIComponent(classId)}`);
 export const addFeeItem = (classId, label, amount) => apiRequest('/admin/fees/items', { method: 'POST', body: { classId, label, amount } });

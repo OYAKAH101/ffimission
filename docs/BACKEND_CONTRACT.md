@@ -26,6 +26,8 @@ Non-GET requests need the `X-CSRF-Token` header (fetch one from `GET /auth/csrf`
 | `GET/PUT /records/attendance` | admin, class teacher | read or save the register for a class and date |
 | `POST /records/notices` | admin, teacher | notice to one class you may work on |
 | `GET/POST /admin/staff`, `PATCH /admin/staff/:id`, `POST /admin/staff/:id/reset-password` | admin | list, create (password returned once), deactivate, reset staff accounts |
+| `GET /scans/find-pupil`, `POST /scans?pupilId=`, `GET /pupils/:id/scans`, `GET /scans/:id/file`, `DELETE /scans/:id` | admin, teacher (own classes); pupil reads own | scanned result sheets (JPG/PNG/PDF, 5 MB) kept in the database; parents cannot open them |
+| `POST /receipts?pupilId=`, `GET /receipts/mine`, `GET /receipts/:id/file`; `GET /admin/receipts`, `POST /admin/receipts/:id/confirm`, `POST /admin/receipts/:id/reject` | parent sends; admin confirms | confirming records a Payment for the current term |
 | `GET /admin/classes/overview`, `PATCH /admin/classes/:id`, `DELETE /admin/classes/:id/subjects`, `POST /admin/promotion/preview`, `POST /admin/promotion` | admin | class overview, rename, remove subject, end-of-session promotion (last class graduates; logins switched off) |
 | `GET/POST /admin/parents`, `PUT /admin/parents/:id/children`, `PATCH /admin/parents/:id`, `POST /admin/parents/:id/reset-password` | admin | create parent accounts (password returned once), link/unlink children, deactivate, reset |
 | `GET /admin/assignments`, `PUT /admin/classes/:id/teachers` | admin | classes with teachers; set class teacher and subject teachers |

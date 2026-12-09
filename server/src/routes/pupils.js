@@ -4,6 +4,7 @@ import { asyncHandler, parseId, requireAuth, requirePasswordChanged, requireRole
 import { canViewPupil } from '../lib/access.js';
 import { ROLES } from '../lib/constants.js';
 import { buildOverview, pupilSummary } from '../lib/pupilOverview.js';
+import { limitForParent } from '../lib/parentView.js';
 
 const router = Router();
 // Applied per route (not router.use) so this router never intercepts other API paths.
@@ -55,7 +56,8 @@ router.get(
     const pupil = await loadAllowedPupil(req);
     if (!pupil) return res.status(404).json({ message: 'Pupil not found.' });
     res.set('Cache-Control', 'no-store');
-    return res.json({ pupil: await buildOverview(pupil) });
+    const overview = await buildOverview(pupil);
+    return res.json({ pupil: req.user.role === ROLES.PARENT ? limitForParent(overview) : overview });
   }),
 );
 
