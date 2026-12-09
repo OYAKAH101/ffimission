@@ -10,6 +10,8 @@ import ChangePasswordPage from './pages/ChangePasswordPage';
 import ComingSoonPage from './pages/ComingSoonPage';
 import AdminPupilsPage from './pages/admin/AdminPupilsPage';
 import AdminNoticesPage from './pages/admin/AdminNoticesPage';
+import AdminStaffPage from './pages/admin/AdminStaffPage';
+import AdminFeesPage from './pages/admin/AdminFeesPage';
 import ResultsEntryPage from './pages/records/ResultsEntryPage';
 import AttendancePage from './pages/records/AttendancePage';
 import ClassNoticesPage from './pages/records/ClassNoticesPage';
@@ -22,6 +24,8 @@ const DASHBOARDS = [
   { role: ROLES.ADMIN, path: '/admin', element: <AdminDashboard />, extra: [
     { path: 'pupils', element: <AdminPupilsPage /> },
     { path: 'announcements', element: <AdminNoticesPage /> },
+    { path: 'staff', element: <AdminStaffPage /> },
+    { path: 'fees', element: <AdminFeesPage /> },
     { path: 'results', element: <ResultsEntryPage isAdmin /> },
     { path: 'attendance', element: <AttendancePage /> },
   ] },

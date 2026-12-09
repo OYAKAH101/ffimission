@@ -71,3 +71,21 @@ export const saveRegister = (classId, date, marks) =>
   apiRequest('/records/attendance', { method: 'PUT', body: { classId, date, marks } });
 export const sendClassNotice = (classId, title, body) =>
   apiRequest('/records/notices', { method: 'POST', body: { classId, title, body } });
+
+// ---- administrator: staff accounts and who teaches what
+export const getStaff = async () => (await get('/admin/staff')).staff;
+// Returns { credentials: { name, email, role, password } }; the password is shown once.
+export const createStaff = (name, email, role) => apiRequest('/admin/staff', { method: 'POST', body: { name, email, role } });
+export const resetStaffPassword = async (id) => (await apiRequest(`/admin/staff/${encodeURIComponent(id)}/reset-password`, { method: 'POST' })).credentials;
+export const setStaffActive = (id, active) => apiRequest(`/admin/staff/${encodeURIComponent(id)}`, { method: 'PATCH', body: { active } });
+export const getAssignments = () => get('/admin/assignments'); // { teachers, classes }
+export const saveAssignments = (classId, classTeacherId, subjectTeachers) =>
+  apiRequest(`/admin/classes/${encodeURIComponent(classId)}/teachers`, { method: 'PUT', body: { classTeacherId, subjectTeachers } });
+
+// ---- administrator: school fees and payments
+export const getFeeSheet = (classId) => get(`/admin/fees?classId=${encodeURIComponent(classId)}`);
+export const addFeeItem = (classId, label, amount) => apiRequest('/admin/fees/items', { method: 'POST', body: { classId, label, amount } });
+export const deleteFeeItem = (id) => apiRequest(`/admin/fees/items/${encodeURIComponent(id)}`, { method: 'DELETE' });
+export const recordPayment = (pupilId, amount, paidAt, reference) =>
+  apiRequest('/admin/fees/payments', { method: 'POST', body: { pupilId, amount, paidAt, reference } });
+export const deletePayment = (id) => apiRequest(`/admin/fees/payments/${encodeURIComponent(id)}`, { method: 'DELETE' });

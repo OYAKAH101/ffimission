@@ -39,12 +39,14 @@ export const NAVIGATION = {
       to: '/admin/staff',
       label: 'Staff',
       icon: UserCog,
+      ready: true,
       description: 'Staff accounts, roles and class assignments.',
     },
     {
       to: '/admin/fees',
       label: 'Fees',
       icon: Wallet,
+      ready: true,
       description: 'Fee schedules, payments received, balances and receipts.',
     },
     {

@@ -25,6 +25,10 @@ Non-GET requests need the `X-CSRF-Token` header (fetch one from `GET /auth/csrf`
 | `GET/PUT /records/results` | admin, teacher | read or save CA/exam scores for a class and subject (current term) |
 | `GET/PUT /records/attendance` | admin, class teacher | read or save the register for a class and date |
 | `POST /records/notices` | admin, teacher | notice to one class you may work on |
+| `GET/POST /admin/staff`, `PATCH /admin/staff/:id`, `POST /admin/staff/:id/reset-password` | admin | list, create (password returned once), deactivate, reset staff accounts |
+| `GET /admin/assignments`, `PUT /admin/classes/:id/teachers` | admin | classes with teachers; set class teacher and subject teachers |
+| `GET /admin/fees?classId=`, `POST/DELETE /admin/fees/items` | admin | class fee schedule and per-pupil balances for the current term |
+| `POST /admin/fees/payments`, `DELETE /admin/fees/payments/:id` | admin | record or remove a payment |
 | `GET /admin/credentials` | admin | every pupil's username and password (decrypted); audit-logged |
 | `POST /admin/announcements`, `DELETE /admin/announcements/:id` | admin | send a notice to a group, a class (`classId`) or a pupil (`pupilId`); remove it |
 | `PATCH /admin/pupils/:id` | admin | change name or class |

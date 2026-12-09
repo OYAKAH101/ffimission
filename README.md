@@ -86,6 +86,29 @@ Signing in still checks the usual one-way hash. Be aware of what this means:
 - Staff and parent accounts are **not** treated like this: they get a temporary password and choose their own.
 - Do not reuse a pupil password anywhere else.
 
+## Staff accounts and teachers (admin screen)
+
+Open **Staff** (administrator only):
+
+1. **Add a staff account:** full name, email and role (**Teacher**, or **Administrator** who sees everything).
+   A temporary password is shown **once**: copy it and give it to that person. They sign in with their email and
+   that password, then choose their own. It is not stored anywhere readable. If it is lost, click *New password*.
+2. **Who teaches what:** choose a class, then its **class teacher** (takes the register, enters every subject) and a
+   teacher for each subject (a subject teacher enters only their own subject). Subjects are added on the Results page.
+3. **Deactivate / Reactivate** an account (for example when someone leaves). Signing in stops at once. You cannot
+   deactivate yourself or the last administrator.
+
+## School fees (admin screen)
+
+Open **Fees** (administrator only; the current term must be set first on the Results page):
+
+1. Choose a class and add its fees for the term (Tuition, Books, ...). Every pupil in the class is charged these.
+2. For each pupil, click **Record payment** and enter the amount, the date and (optionally) the receipt or bank
+   reference. Each pupil shows *Owes*, *Paid in full* or *Paid extra*. A mistaken payment can be removed.
+3. Pupils and parents see the fees, what has been paid and what is still to pay on their own pages.
+
+PTA and other notices to parents: use **Notices** and choose *All parents* (or one class).
+
 ## Entering results, attendance and notices (admin and teachers)
 
 These screens let the school type in what pupils and parents then see on their own pages.
@@ -104,9 +127,7 @@ These screens let the school type in what pupils and parents then see on their o
 
 Who may do what: the administrator can enter anything for every class. A **class teacher** can enter all subjects
 and take the register for their class. A **subject teacher** can enter only their own subjects and cannot take the
-register. A teacher is refused (as "not found") for any class they do not teach. Teacher accounts and their class
-assignments are still created by the import (`classes.csv`, `staff.csv`; see `server/data/import-templates/`).
-Screens to assign teachers inside the portal are not built yet.
+register. A teacher is refused (as "not found") for any class they do not teach. Teacher accounts and class assignments are made on the **Staff** screen (the spreadsheet import still works too).
 
 ## Sending notices (admin screen)
 
@@ -173,8 +194,7 @@ payment status, homework, timetable, announcements; private photographs; data im
 
 ## Still to build
 
-- Screens to enter **homework, timetables, fees and payments** in the browser (results, registers and notices
-  are built). Assigning teachers to classes inside the portal. Adding pupils, classes, logins, photos and sending notices is built (see above). Today records are loaded by the import and the dashboards
+- Screens to enter **homework and timetables** in the browser (results, registers, notices, fees and staff are built). Adding pupils, classes, logins, photos and sending notices is built (see above). Today records are loaded by the import and the dashboards
   display them. Sidebar entries for these open a "planned, not built" page.
 - Email sending (password reset links, notices) and online fee payment.
 - Report-card PDFs, audit-log screen, an admin screen to manage accounts.
