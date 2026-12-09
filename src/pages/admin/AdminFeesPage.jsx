@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Trash2, Wallet } from 'lucide-react';
 import { Alert, Badge, Button, Card, CardBody, CardHeader, SelectField, TextField } from '../../components/ui';
+import { printReceipt } from '../../utils/receipt';
 import PageHeader from '../../components/dashboard/PageHeader';
 import DataState from '../../components/dashboard/DataState';
 import { useAsync } from '../../hooks/useAsync';
@@ -217,7 +218,10 @@ function PupilRow({ pupil, noFees, onChanged }) {
                       <Button size="sm" variant="ghost" onClick={() => setConfirming(null)}>Cancel</Button>
                     </span>
                   ) : (
+                    <>
+                      <Button size="sm" variant="secondary" onClick={() => printReceipt({ pupilName: pupil.name, amount: p.amount, paidAt: p.paidAt, reference: p.reference })} aria-label={`Print receipt for ${formatNaira(p.amount)}`}>Receipt</Button>
                     <Button size="sm" variant="ghost" icon={Trash2} onClick={() => setConfirming(p.id)} aria-label={`Remove payment of ${formatNaira(p.amount)}`}>Remove</Button>
+                    </>
                   )}
                 </li>
               ))}

@@ -1,4 +1,4 @@
-import { School, UserCog, Users, Wallet } from 'lucide-react';
+import { ClipboardCheck, GraduationCap, Megaphone, School, UserCog, UserPlus, Users, Wallet } from 'lucide-react';
 import { useAuth } from '../../context/useAuth';
 import PageHeader from '../../components/dashboard/PageHeader';
 import DataState from '../../components/dashboard/DataState';
@@ -9,22 +9,34 @@ import AnnouncementsCard from '../../components/dashboard/AnnouncementsCard';
 import ActivityCard from '../../components/dashboard/ActivityCard';
 import { useAsync } from '../../hooks/useAsync';
 import { getAdminSummary, getAnnouncements } from '../../services/dataService';
-import { navFor } from '../../config/navigation';
-import { ROLES } from '../../utils/roles';
 import { greeting } from '../../utils/format';
 
-// Shortcuts the brief asks for: records, classes, staff, fees and results.
-const QUICK_LINK_PATHS = ['/admin/pupils', '/admin/classes', '/admin/staff', '/admin/fees', '/admin/results'];
+
+// Always visible, even while the figures below are loading or have failed.
+const ACTIONS = [
+  { to: '/admin/pupils', label: 'Add pupils', icon: UserPlus, ready: true, description: 'Add a pupil with photo and give them a login.' },
+  { to: '/admin/staff', label: 'Add teachers', icon: UserCog, ready: true, description: 'Create teacher accounts and set their classes.' },
+  { to: '/admin/parents', label: 'Add parents', icon: Users, ready: true, description: 'Create parent logins and link their children.' },
+  { to: '/admin/announcements', label: 'Post a notice', icon: Megaphone, ready: true, description: 'Write an announcement for everyone, a class or one pupil.' },
+  { to: '/admin/fees', label: 'Fees and receipts', icon: Wallet, ready: true, description: 'Set fees, record payments and print receipts.' },
+  { to: '/admin/results', label: 'Enter results', icon: GraduationCap, ready: true, description: 'Type in term scores for any class.' },
+  { to: '/admin/attendance', label: 'Take attendance', icon: ClipboardCheck, ready: true, description: 'Mark the daily register for any class.' },
+  { to: '/admin/classes', label: 'Classes', icon: School, ready: true, description: 'Class lists, subjects and end-of-session promotion.' },
+];
 
 export default function AdminDashboard() {
   const { user } = useAuth();
   const summary = useAsync(getAdminSummary, []);
   const news = useAsync(getAnnouncements, []);
-  const quickLinks = navFor(ROLES.ADMIN).filter((item) => QUICK_LINK_PATHS.includes(item.to));
 
   return (
     <>
       <PageHeader title={`${greeting()}, ${user.name}`} subtitle="Here is how the school looks today." />
+
+      <div className="mb-8">
+        <h2 className="mb-3 font-display text-lg font-bold text-navy-900">What would you like to do?</h2>
+        <QuickLinks items={ACTIONS} label="Main actions" />
+      </div>
 
       <DataState state={summary} label="Loading school figures…">
         {({ stats, enrolment, activities }) => (
@@ -40,11 +52,6 @@ export default function AdminDashboard() {
                 hint="of this term's expected fees"
               />
             </section>
-
-            <div className="mt-8">
-              <h2 className="mb-3 font-display text-lg font-bold text-navy-900">Go to</h2>
-              <QuickLinks items={quickLinks} />
-            </div>
 
             <div className="mt-8 grid grid-cols-1 items-start gap-6 lg:grid-cols-2 xl:grid-cols-3">
               <EnrolmentCard classes={enrolment} />

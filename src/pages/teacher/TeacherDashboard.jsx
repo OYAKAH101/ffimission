@@ -1,5 +1,7 @@
 import { useAuth } from '../../context/useAuth';
+import { ClipboardCheck, GraduationCap, Megaphone } from 'lucide-react';
 import { Alert } from '../../components/ui';
+import QuickLinks from '../../components/dashboard/QuickLinks';
 import PageHeader from '../../components/dashboard/PageHeader';
 import DataState from '../../components/dashboard/DataState';
 import AnnouncementsCard from '../../components/dashboard/AnnouncementsCard';
@@ -13,6 +15,12 @@ import { useAsync } from '../../hooks/useAsync';
 import { getAnnouncements, getTeacherOverview } from '../../services/dataService';
 import { greeting } from '../../utils/format';
 
+const ACTIONS = [
+  { to: '/teacher/attendance', label: 'Take attendance', icon: ClipboardCheck, ready: true, description: 'Mark today’s register for your class.' },
+  { to: '/teacher/results', label: 'Enter results', icon: GraduationCap, ready: true, description: 'Type in scores for your subjects.' },
+  { to: '/teacher/announcements', label: 'Post a class notice', icon: Megaphone, ready: true, description: 'Write a notice for your class and their parents.' },
+];
+
 export default function TeacherDashboard() {
   const { user } = useAuth();
   const overview = useAsync(getTeacherOverview, []);
@@ -21,6 +29,11 @@ export default function TeacherDashboard() {
   return (
     <>
       <PageHeader title={`${greeting()}, ${user.name}`} subtitle="Your classes, registers and marking for today." />
+
+      <div className="mb-8">
+        <h2 className="mb-3 font-display text-lg font-bold text-navy-900">What would you like to do?</h2>
+        <QuickLinks items={ACTIONS} label="Main actions" />
+      </div>
 
       <DataState state={overview} label="Loading your classes…">
         {(data) =>
