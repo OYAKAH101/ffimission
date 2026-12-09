@@ -11,6 +11,7 @@ import ComingSoonPage from './pages/ComingSoonPage';
 import AdminPupilsPage from './pages/admin/AdminPupilsPage';
 import AdminNoticesPage from './pages/admin/AdminNoticesPage';
 import AdminStaffPage from './pages/admin/AdminStaffPage';
+import MyClassesPage from './pages/records/MyClassesPage';
 import AdminClassesPage from './pages/admin/AdminClassesPage';
 import AdminParentsPage from './pages/admin/AdminParentsPage';
 import AdminFeesPage from './pages/admin/AdminFeesPage';
@@ -34,6 +35,7 @@ const DASHBOARDS = [
     { path: 'attendance', element: <AttendancePage /> },
   ] },
   { role: ROLES.TEACHER, path: '/teacher', element: <TeacherDashboard />, extra: [
+    { path: 'classes', element: <MyClassesPage /> },
     { path: 'results', element: <ResultsEntryPage /> },
     { path: 'attendance', element: <AttendancePage /> },
     { path: 'announcements', element: <ClassNoticesPage /> },

@@ -1,5 +1,5 @@
 import { useAuth } from '../../context/useAuth';
-import { ClipboardCheck, GraduationCap, Megaphone } from 'lucide-react';
+import { ClipboardCheck, GraduationCap, Megaphone, School } from 'lucide-react';
 import { Alert } from '../../components/ui';
 import QuickLinks from '../../components/dashboard/QuickLinks';
 import PageHeader from '../../components/dashboard/PageHeader';
@@ -16,6 +16,7 @@ import { getAnnouncements, getTeacherOverview } from '../../services/dataService
 import { greeting } from '../../utils/format';
 
 const ACTIONS = [
+  { to: '/teacher/classes', label: 'My classes', icon: School, ready: true, description: 'See every pupil in your class and how they are doing.' },
   { to: '/teacher/attendance', label: 'Take attendance', icon: ClipboardCheck, ready: true, description: 'Mark today’s register for your class.' },
   { to: '/teacher/results', label: 'Enter results', icon: GraduationCap, ready: true, description: 'Type in scores for your subjects.' },
   { to: '/teacher/announcements', label: 'Post a class notice', icon: Megaphone, ready: true, description: 'Write a notice for your class and their parents.' },

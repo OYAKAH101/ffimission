@@ -85,6 +85,7 @@ export const NAVIGATION = {
       to: '/teacher/classes',
       label: 'My classes',
       icon: School,
+      ready: true,
       description: 'Class lists and pupil profiles for the classes you teach.',
     },
     {

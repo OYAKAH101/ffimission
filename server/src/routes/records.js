@@ -59,6 +59,58 @@ router.get(
   }),
 );
 
+// Everything a teacher needs to see about the classes they teach: each pupil, and how the
+// pupil is doing this term (attendance so far, and how many subjects have scores).
+router.get(
+  '/my-classes',
+  asyncHandler(async (req, res) => {
+    const filter = req.user.role === ROLES.ADMIN ? {} : { $or: [{ classTeacherId: req.user._id }, { 'subjectTeachers.teacherId': req.user._id }] };
+    const classes = await SchoolClass.find(filter).sort({ order: 1, name: 1 }).lean();
+    const term = await currentTerm();
+    const out = [];
+    for (const cls of classes) {
+      const permission = permissionFor(req.user, cls);
+      if (!permission) continue;
+      const pupils = await Pupil.find({ classId: cls._id, status: 'active' }).select('firstName lastName otherNames gender photoFile admissionNo').sort({ firstName: 1 }).lean();
+      const ids = pupils.map((p) => p._id);
+      const [marks, results] = await Promise.all([
+        Attendance.aggregate([{ $match: { pupilId: { $in: ids } } }, { $group: { _id: { p: '$pupilId', s: '$status' }, n: { $sum: 1 } } }]),
+        term ? Result.aggregate([{ $match: { pupilId: { $in: ids }, session: term.session, term: term.term } }, { $group: { _id: '$pupilId', n: { $sum: 1 } } }]) : [],
+      ]);
+      const att = new Map();
+      for (const m of marks) {
+        const row = att.get(String(m._id.p)) ?? { present: 0, absent: 0, late: 0 };
+        row[m._id.s] = m.n;
+        att.set(String(m._id.p), row);
+      }
+      const scored = new Map(results.map((r) => [String(r._id), r.n]));
+      out.push({
+        id: String(cls._id),
+        name: cls.name,
+        subjects: permission.subjects,
+        isClassTeacher: permission.canRegister,
+        pupils: pupils.map((p) => {
+          const a = att.get(String(p._id)) ?? { present: 0, absent: 0, late: 0 };
+          const days = a.present + a.absent + a.late;
+          return {
+            id: String(p._id),
+            name: pupilName(p),
+            admissionNo: p.admissionNo,
+            gender: p.gender ?? null,
+            hasPhoto: Boolean(p.photoFile),
+            daysMarked: days,
+            attendancePercent: days ? Math.round(((a.present + a.late) / days) * 100) : null,
+            absent: a.absent,
+            subjectsScored: scored.get(String(p._id)) ?? 0,
+          };
+        }),
+      });
+    }
+    noStore(res);
+    res.json({ term: term ? { session: term.session, term: term.term } : null, classes: out });
+  }),
+);
+
 router.put(
   '/term',
   requireRole(ROLES.ADMIN),
