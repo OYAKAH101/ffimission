@@ -51,6 +51,13 @@ export const NAVIGATION = {
       description: 'Parent accounts and which children each parent can see.',
     },
     {
+      to: '/admin/timetable',
+      label: 'Timetable',
+      icon: CalendarDays,
+      ready: true,
+      description: 'Set the weekly lessons for a class.',
+    },
+    {
       to: '/admin/homework',
       label: 'Homework',
       icon: NotebookPen,
@@ -129,6 +136,13 @@ export const NAVIGATION = {
       icon: FileText,
       ready: true,
       description: 'Attach a scanned result sheet to a pupil.',
+    },
+    {
+      to: '/teacher/timetable',
+      label: 'Timetable',
+      icon: CalendarDays,
+      ready: true,
+      description: 'Set the weekly lessons for a class.',
     },
     {
       to: '/teacher/homework',

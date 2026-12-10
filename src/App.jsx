@@ -16,6 +16,7 @@ import HomeworkPage from './pages/records/HomeworkPage';
 import ResultScansPage from './pages/records/ResultScansPage';
 import AdminReceiptsPage from './pages/admin/AdminReceiptsPage';
 import PupilSectionPage from './pages/PupilSectionPage';
+import TimetablePage from './pages/records/TimetablePage';
 import AdminClassesPage from './pages/admin/AdminClassesPage';
 import AdminParentsPage from './pages/admin/AdminParentsPage';
 import AdminFeesPage from './pages/admin/AdminFeesPage';
@@ -37,6 +38,7 @@ const DASHBOARDS = [
     { path: 'scans', element: <ResultScansPage /> },
     { path: 'receipts', element: <AdminReceiptsPage /> },
     { path: 'homework', element: <HomeworkPage /> },
+    { path: 'timetable', element: <TimetablePage /> },
     { path: 'fees', element: <AdminFeesPage /> },
     { path: 'results', element: <ResultsEntryPage isAdmin /> },
     { path: 'attendance', element: <AttendancePage /> },
@@ -45,6 +47,7 @@ const DASHBOARDS = [
     { path: 'classes', element: <MyClassesPage /> },
     { path: 'scans', element: <ResultScansPage /> },
     { path: 'homework', element: <HomeworkPage /> },
+    { path: 'timetable', element: <TimetablePage /> },
     { path: 'results', element: <ResultsEntryPage /> },
     { path: 'attendance', element: <AttendancePage /> },
     { path: 'announcements', element: <ClassNoticesPage /> },

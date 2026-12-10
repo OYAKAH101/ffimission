@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { Announcement, Attendance, Homework, Pupil, Result, SchoolClass, Term } from '../models/index.js';
+import { Announcement, Attendance, Homework, Pupil, TimetableEntry, Result, SchoolClass, Term } from '../models/index.js';
 import { asyncHandler, parseId, requireAuth, requirePasswordChanged, requireRole } from '../middleware/auth.js';
 import { ROLES } from '../lib/constants.js';
 import { currentTerm, pupilName } from '../lib/pupilOverview.js';
@@ -8,6 +8,7 @@ import { addDays, parseDay, schoolToday } from '../lib/dates.js';
 import { parseRegister, parseScoreRows, parseTerm, subjectListSchemaError, usualSubjectsFor } from '../lib/recordInput.js';
 import { audit } from '../lib/audit.js';
 import { parseHomework } from '../lib/homeworkInput.js';
+import { parseTimetable } from '../lib/timetableInput.js';
 
 // Where administrators and teachers enter what pupils then see on their own pages:
 // scores, the daily register, subjects, the current term, and notices to a class.
@@ -157,6 +158,35 @@ router.delete(
     if (!hw || !(permission.canManage || sameId(hw.createdBy, req.user._id))) return res.status(404).json({ message: 'Homework not found.' });
     await hw.deleteOne();
     res.status(204).end();
+  }),
+);
+
+// ------------------------------------------------------------------ timetable
+
+router.get(
+  '/classes/:id/timetable',
+  asyncHandler(async (req, res) => {
+    const { cls, permission } = await loadClass(req, res, req.params.id);
+    if (!cls) return;
+    const rows = await TimetableEntry.find({ classId: cls._id }).sort({ order: 1 }).lean();
+    noStore(res);
+    res.json({ canEdit: permission.canManage, subjects: cls.subjects ?? [], entries: rows.map((r) => ({ day: r.day, time: r.time, subject: r.subject })) });
+  }),
+);
+
+// The class teacher or the administrator saves the whole week at once.
+router.put(
+  '/classes/:id/timetable',
+  asyncHandler(async (req, res) => {
+    const { cls, permission } = await loadClass(req, res, req.params.id);
+    if (!cls) return;
+    if (!permission.canManage) return res.status(403).json({ message: 'Only the class teacher or the administrator can change the timetable.' });
+    const parsed = parseTimetable(req.body?.entries);
+    if (parsed.error) return res.status(400).json({ message: parsed.error });
+    await TimetableEntry.deleteMany({ classId: cls._id });
+    if (parsed.rows.length) await TimetableEntry.insertMany(parsed.rows.map((r, order) => ({ classId: cls._id, ...r, order })));
+    await audit({ action: 'timetable_saved', actorId: req.user._id, message: `The timetable for ${cls.name} was saved.`, ip: req.ip });
+    res.json({ ok: true });
   }),
 );
 

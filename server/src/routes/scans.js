@@ -53,6 +53,27 @@ router.get(
   }),
 );
 
+// Everyone in a class, so a whole class can be done from one list.
+router.get(
+  '/scans/class-pupils',
+  ...staff,
+  asyncHandler(async (req, res) => {
+    const classId = parseId(req.query.classId);
+    const cls = classId && (await SchoolClass.findById(classId).lean());
+    if (!cls) return res.status(404).json({ message: 'Class not found.' });
+    if (req.user.role === ROLES.TEACHER && !(await teacherClassIds(req.user)).includes(String(cls._id))) return res.status(404).json({ message: 'Class not found.' });
+    const term = await currentTerm();
+    const pupils = await Pupil.find({ classId: cls._id, status: 'active' }).sort({ firstName: 1 }).lean();
+    const [users, counts] = await Promise.all([
+      User.find({ role: ROLES.STUDENT, pupilId: { $in: pupils.map((p) => p._id) } }).select('pupilId username').lean(),
+      term ? ResultScan.aggregate([{ $match: { pupilId: { $in: pupils.map((p) => p._id) }, session: term.session, term: term.term } }, { $group: { _id: '$pupilId', n: { $sum: 1 } } }]) : [],
+    ]);
+    const un = new Map(users.map((u) => [String(u.pupilId), u.username]));
+    const cn = new Map(counts.map((c) => [String(c._id), c.n]));
+    res.set('Cache-Control', 'no-store').json({ pupils: pupils.map((p) => ({ id: String(p._id), name: pupilName(p), username: un.get(String(p._id)) ?? null, sheets: cn.get(String(p._id)) ?? 0 })) });
+  }),
+);
+
 router.post(
   '/scans',
   ...staff,

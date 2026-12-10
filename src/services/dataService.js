@@ -62,6 +62,9 @@ export const getMyClasses = () => get('/records/my-classes'); // { term, classes
 export const getHomework = (classId) => get(`/records/classes/${encodeURIComponent(classId)}/homework`); // { subjects, homework }
 export const addHomework = (classId, body) => apiRequest(`/records/classes/${encodeURIComponent(classId)}/homework`, { method: 'POST', body });
 export const deleteHomework = (classId, id) => apiRequest(`/records/classes/${encodeURIComponent(classId)}/homework/${encodeURIComponent(id)}`, { method: 'DELETE' });
+export const getTimetable = (classId) => get(`/records/classes/${encodeURIComponent(classId)}/timetable`); // { canEdit, subjects, entries }
+export const saveTimetable = (classId, entries) => apiRequest(`/records/classes/${encodeURIComponent(classId)}/timetable`, { method: 'PUT', body: { entries } });
+export const getScanClassPupils = async (classId) => (await get(`/scans/class-pupils?classId=${encodeURIComponent(classId)}`)).pupils;
 export const setCurrentTerm = (session, term) => apiRequest('/records/term', { method: 'PUT', body: { session, term } });
 export const addClassSubjects = async (classId, body) =>
   (await apiRequest(`/records/classes/${encodeURIComponent(classId)}/subjects`, { method: 'POST', body })).subjects;
