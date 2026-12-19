@@ -1,5 +1,5 @@
 // Photograph checks shared by the import script and the upload route.
-export const MAX_PHOTO_BYTES = 3 * 1024 * 1024;
+export const MAX_PHOTO_BYTES = 10 * 1024 * 1024;
 
 // Judges a file by its first bytes, never by its name or the type the browser claims.
 // Returns 'jpg', 'png', 'webp' or null.

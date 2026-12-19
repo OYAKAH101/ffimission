@@ -8,7 +8,7 @@ import { SelectField } from '../../components/ui';
 import { useAsync } from '../../hooks/useAsync';
 import { findPupilsForScan, getRecordClasses, getScanClassPupils, uploadScan } from '../../services/dataService';
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024;
 const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
 // Admin and teachers: find a pupil by login name (or name) and attach a scanned or photographed
@@ -85,7 +85,7 @@ function Upload2({ pupil }) {
     setDone('');
     if (!f) return setFile(null);
     if (!OK_TYPES.includes(f.type)) return setError('Choose a photo (JPG, PNG) or a PDF.');
-    if (f.size > MAX_BYTES) return setError('That file is bigger than 5 MB. Take a smaller photo or compress the PDF.');
+    if (f.size > MAX_BYTES) return setError('That file is bigger than 10 MB. Take a smaller photo or compress the PDF.');
     setError('');
     setFile(f);
   };
@@ -115,7 +115,7 @@ function Upload2({ pupil }) {
         <form onSubmit={submit} noValidate className="space-y-4">
           <TextField id="scan-title" label="Name of this sheet" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} autoComplete="off" />
           <div>
-            <label htmlFor="scan-file" className="mb-1.5 block text-sm font-semibold text-navy-900">Scanned sheet (photo or PDF, up to 5 MB)</label>
+            <label htmlFor="scan-file" className="mb-1.5 block text-sm font-semibold text-navy-900">Scanned sheet (photo or PDF, up to 10 MB)</label>
             <input ref={input} id="scan-file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" onChange={pick} className="block w-full text-sm text-navy-900" />
           </div>
           {error && <p role="alert" className="text-sm font-semibold text-red-700">{error}</p>}
@@ -196,7 +196,7 @@ function PupilRow({ pupil, title, onDone }) {
     if (!f) return;
     setMsg('');
     if (!OK_TYPES.includes(f.type)) return setError('Choose a photo (JPG, PNG) or a PDF.');
-    if (f.size > MAX_BYTES) return setError('That file is bigger than 5 MB.');
+    if (f.size > MAX_BYTES) return setError('That file is bigger than 10 MB.');
     setBusy(true);
     setError('');
     try {

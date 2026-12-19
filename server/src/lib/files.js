@@ -1,7 +1,7 @@
 import { imageKind, MIME_BY_KIND } from './images.js';
 
 // Scans and receipts: a photo or a PDF, judged by its first bytes, never by its name.
-export const MAX_FILE_BYTES = 5 * 1024 * 1024;
+export const MAX_FILE_BYTES = 10 * 1024 * 1024;
 export const FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 
 export function fileKind(buf) {

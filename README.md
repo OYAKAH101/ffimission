@@ -67,7 +67,7 @@ Sign in as the administrator and open **Pupil records**:
    records: their class timetable, homework, results, attendance and fees. Pupils in different classes see
    different content because the class decides it. A pupil can be moved to another class from the same table.
 5. **Photos:** choose one while adding, or use *Add photo* / *Change photo* on the pupil's row (JPEG, PNG or WebP,
-   under 3 MB). Photos are private.
+   under 10 MB). Photos are private.
 6. **New password:** if a password gets out, click *New password* on that pupil's row. The old one stops working
    at once and the new one appears in Login details.
 

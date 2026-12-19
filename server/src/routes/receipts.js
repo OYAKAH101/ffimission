@@ -28,7 +28,7 @@ router.post(
     const parsed = parsePayment({ amount: req.query.amount, paidAt: req.query.paidAt, reference: req.query.reference }, schoolToday());
     if (parsed.error) return res.status(400).json({ message: parsed.error });
     const kind = fileKind(req.body);
-    if (!kind) return res.status(400).json({ message: 'Attach a photo (JPG, PNG) or a PDF of the receipt, no bigger than 5 MB.' });
+    if (!kind) return res.status(400).json({ message: 'Attach a photo (JPG, PNG) or a PDF of the receipt, no bigger than 10 MB.' });
     if ((await PaymentReceipt.countDocuments({ pupilId: pupil._id, parentId: req.user._id, status: 'pending' })) >= 5) {
       return res.status(409).json({ message: 'You already have 5 receipts waiting for the office to confirm. Please wait for them to be checked.' });
     }

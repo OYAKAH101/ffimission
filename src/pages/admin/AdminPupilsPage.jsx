@@ -169,7 +169,7 @@ function AddPupilForm({ classes, onAdded }) {
     if (busy) return;
     if (!form.firstName.trim() || !form.lastName.trim()) return setError('Enter the pupil’s first name and last name.');
     if (photo && !['image/jpeg', 'image/png', 'image/webp'].includes(photo.type)) return setError('Choose a JPEG, PNG or WebP photograph.');
-    if (photo && photo.size > 3 * 1024 * 1024) return setError('That photograph is over 3 MB. Please choose a smaller one.');
+    if (photo && photo.size > 10 * 1024 * 1024) return setError('That photograph is over 10 MB. Please choose a smaller one.');
     setBusy(true);
     setError('');
     try {
@@ -230,7 +230,7 @@ function AddPupilForm({ classes, onAdded }) {
             onChange={(event) => { setPhoto(event.target.files[0] ?? null); setError(''); }}
             className="mt-1 block w-full max-w-sm text-sm text-navy-800 file:mr-3 file:rounded-lg file:border file:border-navy-200 file:bg-white file:px-3 file:py-2 file:text-sm file:font-semibold"
           />
-          <p className="mt-1 text-xs text-navy-600">JPEG, PNG or WebP, up to 3 MB. You can also add or change it later.</p>
+          <p className="mt-1 text-xs text-navy-600">JPEG, PNG or WebP, up to 10 MB. You can also add or change it later.</p>
         </div>
         {error && <p role="alert" className="mt-4 text-sm font-semibold text-red-700">{error}</p>}
         <Button type="submit" size="lg" icon={UserPlus} loading={busy} className="mt-5 w-full sm:w-auto">
@@ -376,7 +376,7 @@ function PupilsTable({ rows, classes, onChanged }) {
   const upload = (row, file) => {
     if (!file) return;
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return say(row.id, 'Choose a JPEG, PNG or WebP photograph.');
-    if (file.size > 3 * 1024 * 1024) return say(row.id, 'That photograph is over 3 MB. Please choose a smaller one.');
+    if (file.size > 10 * 1024 * 1024) return say(row.id, 'That photograph is over 10 MB. Please choose a smaller one.');
     return run(row.id, async () => {
       await uploadPupilPhoto(row.id, file);
       patch(row.id, { hasPhoto: true });

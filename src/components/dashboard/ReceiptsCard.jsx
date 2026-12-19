@@ -6,7 +6,7 @@ import { useAsync } from '../../hooks/useAsync';
 import { getMyReceipts, receiptFileUrl, sendReceipt } from '../../services/dataService';
 import { formatNaira, formatShortDate } from '../../utils/format';
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 10 * 1024 * 1024;
 const OK_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 const TONE = { pending: 'warning', confirmed: 'success', rejected: 'danger' };
 const LABEL = { pending: 'Waiting for the office', confirmed: 'Confirmed', rejected: 'Not accepted' };
@@ -60,7 +60,7 @@ function Form({ pupilId, onSent }) {
     setDone('');
     if (!f) return setFile(null);
     if (!OK_TYPES.includes(f.type)) return setError('Choose a photo (JPG, PNG) or a PDF.');
-    if (f.size > MAX_BYTES) return setError('That file is bigger than 5 MB. Take a smaller photo.');
+    if (f.size > MAX_BYTES) return setError('That file is bigger than 10 MB. Take a smaller photo.');
     setError('');
     setFile(f);
   };

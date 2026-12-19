@@ -26,7 +26,7 @@ Non-GET requests need the `X-CSRF-Token` header (fetch one from `GET /auth/csrf`
 | `GET/PUT /records/attendance` | admin, class teacher | read or save the register for a class and date |
 | `POST /records/notices` | admin, teacher | notice to one class you may work on |
 | `GET/POST /admin/staff`, `PATCH /admin/staff/:id`, `POST /admin/staff/:id/reset-password` | admin | list, create (password returned once), deactivate, reset staff accounts |
-| `GET /scans/find-pupil`, `POST /scans?pupilId=`, `GET /pupils/:id/scans`, `GET /scans/:id/file`, `DELETE /scans/:id` | admin, teacher (own classes); pupil reads own | scanned result sheets (JPG/PNG/PDF, 5 MB) kept in the database; parents cannot open them |
+| `GET /scans/find-pupil`, `POST /scans?pupilId=`, `GET /pupils/:id/scans`, `GET /scans/:id/file`, `DELETE /scans/:id` | admin, teacher (own classes); pupil reads own | scanned result sheets (JPG/PNG/PDF, 10 MB) kept in the database; parents cannot open them |
 | `POST /receipts?pupilId=`, `GET /receipts/mine`, `GET /receipts/:id/file`; `GET /admin/receipts`, `POST /admin/receipts/:id/confirm`, `POST /admin/receipts/:id/reject` | parent sends; admin confirms | confirming records a Payment for the current term |
 | `GET /admin/classes/overview`, `PATCH /admin/classes/:id`, `DELETE /admin/classes/:id/subjects`, `POST /admin/promotion/preview`, `POST /admin/promotion` | admin | class overview, rename, remove subject, end-of-session promotion (last class graduates; logins switched off) |
 | `GET/POST /admin/parents`, `PUT /admin/parents/:id/children`, `PATCH /admin/parents/:id`, `POST /admin/parents/:id/reset-password` | admin | create parent accounts (password returned once), link/unlink children, deactivate, reset |
@@ -37,7 +37,7 @@ Non-GET requests need the `X-CSRF-Token` header (fetch one from `GET /auth/csrf`
 | `POST /admin/announcements`, `DELETE /admin/announcements/:id` | admin | send a notice to a group, a class (`classId`) or a pupil (`pupilId`); remove it |
 | `PATCH /admin/pupils/:id` | admin | change name or class |
 | `POST /admin/pupils/:id/reset-password` | admin | new password (visible to the admin); old one dies, sessions end |
-| `POST /admin/pupils/:id/photo` | admin | raw JPEG/PNG/WebP body, max 3 MB, checked by content |
+| `POST /admin/pupils/:id/photo` | admin | raw JPEG/PNG/WebP body, max 10 MB, checked by content |
 | `GET /teacher/overview` | teacher | assigned classes, registers, marking progress |
 
 Access rules live in one tested function, `server/src/lib/access.js`. A pupil you may not see is

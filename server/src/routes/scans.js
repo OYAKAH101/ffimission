@@ -83,7 +83,7 @@ router.post(
     const pupil = pupilId && (await Pupil.findOne({ _id: pupilId, status: 'active' }).lean());
     if (!pupil || !(await mayOpen(req, pupil))) return res.status(404).json({ message: 'Pupil not found.' });
     const kind = fileKind(req.body);
-    if (!kind) return res.status(400).json({ message: 'Choose a photo (JPG, PNG) or a PDF no bigger than 5 MB.' });
+    if (!kind) return res.status(400).json({ message: 'Choose a photo (JPG, PNG) or a PDF no bigger than 10 MB.' });
     const term = await currentTerm();
     if (!term) return res.status(409).json({ message: 'The administrator has not set the current term yet.' });
     if ((await ResultScan.countDocuments({ pupilId: pupil._id, session: term.session, term: term.term })) >= 20) {
